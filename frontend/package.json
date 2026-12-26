@@ -1,0 +1,45 @@
+{
+  "name": "ajaia-docs-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "e2e": "node e2e/run.mjs",
+    "dev:offline": "OFFLINE=1 vite"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@reduxjs/toolkit": "^2.17.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tiptap/extension-list": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extension-text-align": "^3.35.3",
+    "@tiptap/extension-text-style": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.10.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.3",
+    "react-router-dom": "^7.18.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "jsdom": "^29.1.1",
+    "playwright-core": "^1.66.1",
+    "vitest": "^4.1.12"
+  }
+}

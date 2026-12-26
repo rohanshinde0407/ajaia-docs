@@ -1,0 +1,15 @@
+{
+  "functions": {
+    "targets": [
+      "ajaia_api"
+    ],
+    "ignore": [],
+    "source": "functions"
+  },
+  "slate": [
+    {
+      "name": "ajaia-docs",
+      "source": "/Users/rohanshinde/development/Doc_editor_app/frontend"
+    }
+  ]
+}

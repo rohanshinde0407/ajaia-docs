@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Ajaia Docs</title>
+    <script>
+      // Slate lets browsers keep this page for a year. If a newer build is live, reload once to get it.
+      // Inline, so it still runs when the old build's files are gone.
+      fetch('/index.html', { cache: 'no-store' }).then((r) => r.text()).then((html) => {
+        const latest = html.match(/assets\/index-[\w-]+\.js/)?.[0];
+        const current = document.querySelector('script[src*="assets/index-"]')?.src;
+        if (!latest || !current || current.endsWith(latest) || sessionStorage.getItem('ajaia-build') === latest) return;
+        sessionStorage.setItem('ajaia-build', latest);
+        location.reload();
+      }).catch(() => {});
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

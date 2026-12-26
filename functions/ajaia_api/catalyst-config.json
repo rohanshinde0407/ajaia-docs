@@ -1,0 +1,13 @@
+{
+  "deployment": {
+    "name": "ajaia_api",
+    "stack": "node20",
+    "type": "advancedio",
+    "env_variables": {
+      "STRATUS_BUCKET": "ajaia-docs-60026008601"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

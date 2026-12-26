@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --color-brand: #2743e3;
+  --color-brand-dark: #16227a;
+  --color-accent: #ff7655;
+  --color-accent-dark: #f7623f;
+  --color-mist: #e6eaff;
+  --color-canvas: #f5f6fc;
+  --color-line: #dde0ee;
+  --color-ink: #151a33;
+  --color-ink-soft: #565d7c;
+}
+
+@layer base {
+  body { @apply bg-canvas text-ink antialiased; }
+  button:not(:disabled), select, [role='button'] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .on-brand :focus-visible { outline-color: var(--color-accent); }
+}
+
+@layer components {
+  .btn { @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-line bg-white px-3.5 text-sm font-semibold whitespace-nowrap hover:border-ink-soft/50 hover:bg-canvas disabled:opacity-50; }
+  .btn-primary { @apply border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark; }
+  .btn-accent { @apply border-accent bg-accent text-brand-dark hover:border-accent-dark hover:bg-accent-dark; }
+  .btn-danger { @apply border-red-700 bg-red-700 text-white hover:bg-red-800; }
+  .btn-icon { @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-ink-soft hover:bg-mist hover:text-brand disabled:opacity-40; }
+  .input { @apply h-9 w-full rounded-lg border border-ink-soft/50 bg-white px-3 text-sm placeholder:text-ink-soft; }
+  /* The browser's own arrow sits against the border, so selects draw their own. */
+  select.input {
+    @apply appearance-none truncate bg-no-repeat pr-8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23565d7c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.625rem center;
+  }
+  .card { @apply rounded-xl border border-line bg-white; }
+
+  .skeleton { @apply bg-line motion-safe:animate-pulse; }
+  .on-brand .skeleton { @apply bg-white/20; }
+
+  .data-table { @apply w-full table-fixed text-left text-sm; }
+  .data-table th { @apply h-10 px-3 text-xs sm:px-4 font-semibold text-ink-soft; }
+  .data-table td { @apply h-14 border-t border-line px-3 sm:px-4 align-middle; }
+  .data-table tbody tr:hover { @apply bg-canvas/70; }
+
+  .tool { @apply inline-flex h-8 min-w-8 shrink-0 items-center justify-center gap-1 rounded-md px-1 text-sm text-ink-soft hover:bg-mist hover:text-brand disabled:opacity-35 disabled:hover:bg-transparent; }
+  .tool[aria-pressed='true'] { @apply bg-brand text-white; }
+  .menu { @apply z-50 max-h-[75vh] min-w-56 overflow-y-auto rounded-xl border border-line bg-white p-1.5 text-sm shadow-lg shadow-brand-dark/10; }
+  .menu-item { @apply flex h-8 cursor-pointer items-center gap-3 rounded-md px-2.5 outline-none select-none data-disabled:cursor-default data-disabled:opacity-40 data-highlighted:bg-mist data-[state=open]:bg-mist; }
+
+  /* The page: US Letter at 96 dpi with one-inch margins. */
+  .page { @apply mx-auto min-h-[1056px] w-full max-w-[816px] rounded-xl border border-line bg-white shadow-sm shadow-brand-dark/5 px-6 py-10 sm:px-[95px] sm:py-[95px]; }
+  .doc-content { @apply min-h-[860px] break-words outline-none; font: 11pt/1.5 Arial, sans-serif; tab-size: 4; }
+  .doc-content p { min-height: 1.5em; }
+  .doc-content h1 { @apply mt-5 mb-1.5 text-[20pt] leading-tight; }
+  .doc-content h2 { @apply mt-[18pt] mb-1.5 text-[16pt] leading-tight; }
+  .doc-content h3 { @apply mt-4 mb-1 text-[14pt] leading-tight text-[#434343]; }
+  .doc-content :is(h4, h5, h6) { @apply mt-3.5 mb-1 text-[12pt] leading-tight text-[#666]; }
+  .doc-content > :first-child { margin-top: 0; }
+  .doc-content ul { @apply list-disc pl-9; }
+  .doc-content ul ul { list-style-type: circle; }
+  .doc-content ol { @apply list-decimal pl-9; }
+  .doc-content ol ol { list-style-type: lower-alpha; }
+  .doc-content ul[data-type='taskList'] { @apply list-none pl-3; }
+  .doc-content ul[data-type='taskList'] li { @apply flex gap-2.5; }
+  .doc-content ul[data-type='taskList'] li > div { @apply min-w-0 flex-1; }
+  .doc-content ul[data-type='taskList'] input { @apply size-4 accent-brand; }
+  .doc-content li[data-checked='true'] > div > p { @apply text-stone-500 line-through; }
+  .doc-content blockquote { @apply my-2 border-l-4 border-stone-300 pl-4 text-stone-600; }
+  .doc-content code { @apply rounded bg-stone-100 px-1 py-0.5 font-mono text-[0.9em]; }
+  .doc-content pre { @apply my-2 overflow-x-auto rounded bg-stone-100 p-3; }
+  .doc-content pre code { @apply bg-transparent p-0; }
+  .doc-content a { @apply cursor-pointer text-brand underline; }
+  .doc-content hr { @apply my-4 border-stone-400; }
+  .doc-content .tableWrapper { @apply my-3 overflow-x-auto; }
+  .doc-content table { @apply w-full table-fixed border-collapse; }
+  .doc-content :is(td, th) { @apply relative border border-stone-500 px-2 py-1 text-left align-top font-normal; }
+  .doc-content .selectedCell { background: #e6eaff80; }
+  .doc-content .column-resize-handle { @apply pointer-events-none absolute top-0 -right-px bottom-0 w-0.5 bg-brand; }
+  .resize-cursor { cursor: col-resize; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .print-flow { display: block !important; height: auto !important; overflow: visible !important; zoom: 1 !important; padding: 0 !important; }
+  .page { max-width: none; min-height: 0; border: 0; padding: 0; }
+  .doc-content { min-height: 0; }
+  body { background: white; }
+}

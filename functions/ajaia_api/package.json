@@ -1,0 +1,16 @@
+{
+  "name": "ajaia_api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "node test/dev-server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "marked": "^15.0.12",
+    "zcatalyst-sdk-node": "^3.4.0",
+    "zod": "^4.6.7"
+  }
+}

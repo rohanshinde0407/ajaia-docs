@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.build/
+*.log
+.DS_Store
+!.env.production
+*.local.*
+
+# Local Catalyst CLI link
+.catalystrc
+
+# Documents stay local; only the main README is published
+*.md
+!/README.md
+*.doc
+*.docx
+*.pdf
